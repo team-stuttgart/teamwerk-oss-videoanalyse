@@ -113,7 +113,7 @@ fn nearest_frame(poses: &HashMap<i64, Pose>, t: f64) -> i64 {
 /// NoPose is the status of a frame that was not tracked.
 pub const NO_POSE: &str = "keine Ausrichtung";
 
-// Colours per status (BGR); documented in README.md ("Farblegende").
+// Colours per status (BGR); documented in docs/development/cli.md.
 fn line_color(status: &str) -> Option<Color> {
     match status {
         STATUS_OK => Some(bgr(0, 210, 0)),            // green

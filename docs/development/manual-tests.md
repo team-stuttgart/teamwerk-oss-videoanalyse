@@ -1,7 +1,7 @@
 # Manual tests (interactive windows)
 
-The window tools can't be compared automatically. Use a copy of a run. Check on macOS and on
-Windows (arrow keys, German keyboard layout for `?`).
+The window tools of `hb` cannot be tested automatically. After changing them, go through these steps
+with a copy of a run, on macOS and on Windows (arrow keys, German keyboard layout for `?`).
 
 ## hb possession-label
 
@@ -16,9 +16,6 @@ Windows (arrow keys, German keyboard layout for `?`).
 7. `z` zooms; a click in the zoom hits the right spot.
 8. Clicks in the side bar are ignored.
 9. `q`, Esc and closing the window end the tool; possession_gt.csv is written and the summary printed.
-
-Automated checks done: rendered UI frames in 5 states pixel-identical to Go, possession_gt.csv
-byte-identical, CLI/error paths identical.
 
 ## hb annotate
 
@@ -35,9 +32,6 @@ byte-identical, CLI/error paths identical.
 6. `v` hides/shows suggestions from the calibration; `s` → "gespeichert".
 7. `q`, Esc and closing the window end the tool; annotations.json is written and
    "N Zuordnungen gespeichert in …" printed.
-
-Automated checks done: 6 UI states pixel-identical to Go (same decoded keyframe pixels),
-annotations.json byte-identical, CLI/error paths identical.
 
 ## hb shots
 
@@ -56,6 +50,3 @@ annotations.json byte-identical, CLI/error paths identical.
 7. `q` and Esc (no mode) and closing the window end the tool; shots.json is written and
    "Tore im Bereich: …" printed.
 8. `hb shots --run R --recompute` prints "N Würfe neu berechnet: …" without a window.
-
-Automated checks done: 53 scripted UI actions → shots.json byte-identical, all intermediate
-states identical, 8 UI states pixel-identical to Go; CLI/error paths identical.

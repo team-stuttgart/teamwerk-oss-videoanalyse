@@ -20,7 +20,7 @@ const SIDEBAR_W: usize = 420;
 const LINE_H: i32 = 18;
 const WINDOW: &str = "hb shots";
 
-/// KeyHelp is the single source for the key bindings: side bar and README.md.
+/// KeyHelp is the single source for the key bindings: side bar and docs/development/cli.md.
 pub const KEY_HELP: [[&str; 2]; 11] = [
     ["Pfeil links/rechts, a/d", "1 Frame zurueck/vor"],
     ["A/D oder , / .", "10 Frames zurueck/vor"],

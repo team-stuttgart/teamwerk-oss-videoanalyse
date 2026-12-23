@@ -1,6 +1,6 @@
 //! Golden comparison with the Go implementation on real back-number crops of the Leonberg
 //! fixture (crops.bin). The goldens `testdata/local/go_<backend>.txt` were dumped by a
-//! temporary Go test (internal/jersey/zz_golden_test.go, see VALIDATION.md); they hold
+//! temporary Go test (internal/jersey/zz_golden_test.go); they hold
 //! per crop the free CRNN reading with checksums of the input blob and the raw logits, the
 //! plain / roster / lenient CRNN readings, the PP-OCR reading with its tensor checksums,
 //! and the templates learnt over all crops. Personal data: git-ignored, the test skips

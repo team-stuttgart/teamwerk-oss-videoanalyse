@@ -18,7 +18,7 @@ use hb_tracks::Row;
 use hb_vision::{Color, MatU8};
 use serde::Deserialize;
 
-/// Role colours as `[b, g, r, 0]` (Go: `color.RGBA{r, g, b, 0}`); documented in README.md.
+/// Role colours as `[b, g, r, 0]` (Go: `color.RGBA{r, g, b, 0}`); documented in docs/development/cli.md.
 /// Home and guest follow the shirt colours of the test video (home yellow, guest black).
 /// Unknown roles get the zero colour, like a missing Go map entry.
 pub fn role_color(role: &str) -> Color {

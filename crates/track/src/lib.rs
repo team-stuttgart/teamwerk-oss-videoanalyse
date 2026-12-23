@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use hb_geometry::{Pose, STATUS_FAILED, STATUS_INTERPOLATED, STATUS_OK};
 use hb_la::Mat3;
 
-/// The tracking thresholds (documented in README.md, `hb track`).
+/// The tracking thresholds (documented in docs/development/detection.md).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Config {
     pub min_inliers: i64,
