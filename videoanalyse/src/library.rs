@@ -2658,7 +2658,7 @@ impl Library {
             )
             .on_hover_text(
                 "Die Sitzung (nicht das Passwort) liegt im Schlüsselbund des Systems. \
-                     Sie gilt 2 Tage ab der letzten Nutzung; Abmelden löscht sie.",
+                     Sie gilt 7 Tage ab der letzten Nutzung; Abmelden löscht sie.",
             );
             if !self.login.error.is_empty() {
                 ui.colored_label(REVIEW, &self.login.error);
