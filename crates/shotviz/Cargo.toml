@@ -1,0 +1,21 @@
+[package]
+name = "hb_shotviz"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_events = { path = "../events" }
+hb_la = { path = "../la" }
+hb_shotgeo = { path = "../shotgeo" }
+hb_shots = { path = "../shots" }
+
+[dev-dependencies]
+hb_camera = { path = "../camera" }
+hb_geometry = { path = "../geometry" }
+tempfile = "3"
+hb_testutil = { path = "../testutil" }
+serde_json.workspace = true
+hb_gocompat = { path = "../gocompat" }
+serde.workspace = true

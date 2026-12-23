@@ -1,0 +1,18 @@
+[package]
+name = "hb_goalscmd"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_detections = { path = "../detections" }
+hb_goals = { path = "../goals" }
+hb_identity = { path = "../identity" }
+hb_jersey = { path = "../jersey" }
+hb_rundir = { path = "../rundir" }
+hb_tracks = { path = "../tracks" }
+hb_vision = { path = "../vision" }
+hb_gocompat = { path = "../gocompat" }
+# Go's math.Exp on arm64 (gomath)
+hb_stats = { path = "../stats" }

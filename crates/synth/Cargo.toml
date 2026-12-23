@@ -1,0 +1,16 @@
+[package]
+name = "hb_synth"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+hb_bundle = { path = "../bundle" }
+hb_camera = { path = "../camera" }
+hb_court = { path = "../court" }
+hb_kfdata = { path = "../kfdata" }
+hb_la = { path = "../la" }
+hb_rundir = { path = "../rundir" }
+hb_gorand = { path = "../gorand" }

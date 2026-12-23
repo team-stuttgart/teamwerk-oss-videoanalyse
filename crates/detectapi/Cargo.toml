@@ -1,0 +1,22 @@
+[package]
+name = "hb_detectapi"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq = "2"
+url = "2"
+base64 = "0.22"
+getrandom = "0.2"
+hb_cv = { path = "../cv" }
+hb_video = { path = "../video" }
+hb_sam3 = { path = "../sam3" }
+hb_usererr = { path = "../usererr" }
+hb_gocompat = { path = "../gocompat" }
+
+[dev-dependencies]
+tempfile = "3"

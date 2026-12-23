@@ -1,0 +1,10 @@
+# Einheitliche Zeilenenden (LF) im Repository, auch beim Auschecken unter Windows
+* text=auto eol=lf
+
+# Binärdateien nie verändern
+*.png binary
+*.jpg binary
+*.npz binary
+*.onnx binary
+*.pdf binary
+*.mp4 binary

@@ -1,0 +1,31 @@
+[package]
+name = "hb_players"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_camera = { path = "../camera" }
+hb_court = { path = "../court" }
+hb_events = { path = "../events" }
+hb_cv = { path = "../cv" }
+hb_detect = { path = "../detect" }
+hb_detections = { path = "../detections" }
+hb_geometry = { path = "../geometry" }
+hb_gocompat = { path = "../gocompat" }
+hb_identity = { path = "../identity" }
+hb_jersey = { path = "../jersey" }
+hb_la = { path = "../la" }
+hb_mot = { path = "../mot" }
+hb_rundir = { path = "../rundir" }
+hb_teams = { path = "../teams" }
+hb_tracks = { path = "../tracks" }
+hb_usererr = { path = "../usererr" }
+hb_vision = { path = "../vision" }
+hb_infer = { path = "../infer" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

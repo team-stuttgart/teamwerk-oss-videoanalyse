@@ -1,0 +1,23 @@
+[package]
+name = "hb_annotate"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_annotations = { path = "../annotations" }
+hb_camera = { path = "../camera" }
+hb_court = { path = "../court" }
+hb_cv = { path = "../cv" }
+hb_geometry = { path = "../geometry" }
+hb_gocompat = { path = "../gocompat" }
+hb_kfdata = { path = "../kfdata" }
+hb_la = { path = "../la" }
+hb_rundir = { path = "../rundir" }
+hb_shotviz = { path = "../shotviz" }
+hb_usererr = { path = "../usererr" }
+hb_vision = { path = "../vision" }
+
+[dev-dependencies]
+tempfile = "3"

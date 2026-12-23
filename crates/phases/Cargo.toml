@@ -1,0 +1,21 @@
+[package]
+name = "hb_phases"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_boardtime = { path = "../boardtime" }
+hb_goals = { path = "../goals" }
+hb_gocompat = { path = "../gocompat" }
+hb_patterns = { path = "../patterns" }
+hb_rundir = { path = "../rundir" }
+hb_scenes = { path = "../scenes" }
+hb_tracks = { path = "../tracks" }
+hb_usererr = { path = "../usererr" }
+
+[dev-dependencies]
+tempfile = "3"

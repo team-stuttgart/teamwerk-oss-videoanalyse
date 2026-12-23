@@ -1,0 +1,7 @@
+seq,clock_time,game_time,game_second,kind,side,number,name,team,score_home,score_guest
+1,14:00:26,00:26,26,tor,heim,21,A B,H,1,0
+2,14:00:59,00:59,59,7m_tor,gast,77,C D,G,1,1
+3,14:01:10,01:10,70,zeitstrafe,heim,7,E F,H,,
+4,14:01:20,01:20,80,7m_kein_tor,gast,77,C D,G,,
+5,14:01:30,01:30,90,auszeit,heim,,,H,,
+6,14:01:35,01:35,95,tor,gast,5,X,G,1,2

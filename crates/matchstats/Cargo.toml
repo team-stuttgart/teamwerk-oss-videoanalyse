@@ -1,0 +1,8 @@
+[package]
+name = "hb_matchstats"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# No dependencies: the viewer (spielwerk) uses it too and keeps its own serde_json features.
+[dependencies]

@@ -1,0 +1,18 @@
+[package]
+name = "hb_ballcmd"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+hb_ball = { path = "../ball" }
+hb_ballistics = { path = "../ballistics" }
+hb_camera = { path = "../camera" }
+hb_detections = { path = "../detections" }
+hb_geometry = { path = "../geometry" }
+hb_gocompat = { path = "../gocompat" }
+hb_la = { path = "../la" }
+hb_rundir = { path = "../rundir" }
+hb_tracks = { path = "../tracks" }

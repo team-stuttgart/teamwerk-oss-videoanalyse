@@ -1,0 +1,15 @@
+[package]
+name = "hb_ballistics"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hb_la = { path = "../la" }
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+hb_mathrand = { path = "../mathrand" }
+hb_gocompat = { path = "../gocompat" }
+hb_testutil = { path = "../testutil" }

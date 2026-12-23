@@ -1,0 +1,23 @@
+[package]
+name = "hb_stats"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_court = { path = "../court" }
+hb_goals = { path = "../goals" }
+hb_patterns = { path = "../patterns" }
+hb_phases = { path = "../phases" }
+hb_gocompat = { path = "../gocompat" }
+hb_possession = { path = "../possession" }
+hb_rundir = { path = "../rundir" }
+hb_teams = { path = "../teams" }
+hb_tracks = { path = "../tracks" }
+
+[dev-dependencies]
+tempfile = "3"
+hb_mathrand = { path = "../mathrand" }

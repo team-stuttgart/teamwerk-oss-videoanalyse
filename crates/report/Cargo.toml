@@ -1,0 +1,23 @@
+[package]
+name = "hb_report"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_balltrack = { path = "../balltrack" }
+hb_boardtime = { path = "../boardtime" }
+hb_events = { path = "../events" }
+hb_gocompat = { path = "../gocompat" }
+hb_matchstats = { path = "../matchstats" }
+hb_possession = { path = "../possession" }
+hb_rundir = { path = "../rundir" }
+hb_stats = { path = "../stats" }
+hb_teams = { path = "../teams" }
+hb_tracks = { path = "../tracks" }
+
+[dev-dependencies]
+tempfile = "3"

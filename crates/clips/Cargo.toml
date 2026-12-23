@@ -1,0 +1,18 @@
+[package]
+name = "hb_clips"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+ab_glyph = "0.2"
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"
+hb_cliutil = { path = "../cliutil" }
+hb_gocompat = { path = "../gocompat" }
+hb_rundir = { path = "../rundir" }
+hb_scenes = { path = "../scenes" }
+hb_usererr = { path = "../usererr" }

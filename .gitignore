@@ -1,0 +1,51 @@
+# --- Personenbezug: Videos, Spielberichte und alle Analyse-Ergebnisse bleiben lokal ---
+# Run-Verzeichnisse (Wege, Rückennummern, Ausschnitte, Videos mit Jugendlichen)
+runs/
+# Handbeschriftungen echter Spiele
+/testdata/
+# Videomaterial
+*.mp4
+*.mov
+*.MP4
+*.MOV
+*.m4v
+*.avi
+*.mkv
+# Spielberichte enthalten Namen
+spielbericht*.pdf
+*.pdf
+
+# --- Build und Abhängigkeiten (werden mit make deps / make build erzeugt) ---
+# Go-Build
+bin/
+# OpenCV-Quellen und -Build (make opencv), Hilfsskripte
+.deps/
+# Erkennungsmodelle (make models, groß, eigene Lizenzen)
+models/
+*.onnx
+
+# --- Temporäres und Logs ---
+*.log
+*.tmp
+scratch_*
+
+# --- Betriebssystem und Editoren ---
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Lokale Claude-Code-Einstellungen (persönlich, nicht teilen) ---
+.claude/settings.local.json
+internal/assets/m2payload.tar.gz
+dist/
+
+# Viewer (Rust)
+videoanalyse/target/
+# Rust-Build des Workspace
+/target/
+# Goldens aus dem lokalen Fixture-Run (Personenbezug, nicht in git)
+crates/*/testdata/local/

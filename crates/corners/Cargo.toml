@@ -1,0 +1,21 @@
+[package]
+name = "hb_corners"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_camera = { path = "../camera" }
+hb_court = { path = "../court" }
+hb_detections = { path = "../detections" }
+hb_geometry = { path = "../geometry" }
+hb_goals = { path = "../goals" }
+hb_gocompat = { path = "../gocompat" }
+hb_la = { path = "../la" }
+hb_rundir = { path = "../rundir" }
+hb_sam3 = { path = "../sam3" }
+hb_shotgeo = { path = "../shotgeo" }
+hb_usererr = { path = "../usererr" }

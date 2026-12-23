@@ -1,0 +1,25 @@
+[package]
+name = "hb_infer"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_modeldir = { path = "../modeldir" }
+hb_gocompat = { path = "../gocompat" }
+
+# ONNX Runtime 1.23.2 (same version as the Go build), linked statically from pyke's
+# prebuilt binaries (download-binaries); no dylib at run time.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+ort = { version = "=2.0.0-rc.11", default-features = false, features = ["std", "download-binaries", "tls-native", "coreml"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ort = { version = "=2.0.0-rc.11", default-features = false, features = ["std", "download-binaries", "tls-native", "directml"] }
+
+[target.'cfg(not(any(target_os = "macos", target_os = "windows")))'.dependencies]
+ort = { version = "=2.0.0-rc.11", default-features = false, features = ["std", "download-binaries", "tls-native"] }
+
+[dev-dependencies]
+hb_mathrand = { path = "../mathrand" }

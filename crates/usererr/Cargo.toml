@@ -1,0 +1,8 @@
+[package]
+name = "hb_usererr"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "hb_teamwerk"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# rustls + webpki roots (ureq's default "tls" feature): no OpenSSL in the static binary
+ureq = "2"
+url = "2"
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+hb_events = { path = "../events" }
+hb_library = { path = "../library" }
+hb_rundir = { path = "../rundir" }
+hb_gocompat = { path = "../gocompat" }
+
+# OS keychain for the refresh token (change remember-login): native stores only, no C libraries
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", features = ["apple-native"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3.6", features = ["windows-native"] }
+
+[dev-dependencies]
+tempfile = "3"

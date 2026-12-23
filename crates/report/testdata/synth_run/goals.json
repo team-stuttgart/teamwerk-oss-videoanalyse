@@ -1,0 +1,4 @@
+{"goals":[
+ {"seq":1,"game_time":"00:26","score":"1:0","side":"heim","kind":"tor","report_number":21,"attack_goal_x":20,"report_track":9,"report_shot_s":20.5,"report_shot_xy":[13,1],"report_dist_m":7.1,"report_plausible":true,"scorer_track":3,"scorer_number":21,"goal_s":20.4,"window_to_s":24},
+ {"seq":2,"game_time":"00:59","score":"1:1","side":"gast","kind":"7m_tor","report_number":77,"attack_goal_x":-20,"report_track":-1,"report_shot_s":-1,"goal_s":-1,"window_to_s":52,"scorer_track":-1},
+ {"seq":6,"game_time":"01:35","score":"1:2","side":"gast","kind":"tor","report_number":5,"attack_goal_x":-20,"report_track":12,"report_shot_s":80.25,"report_shot_xy":[-11.3,-6.2],"report_plausible":true,"scorer_track":-1,"goal_s":80,"window_to_s":84}]}

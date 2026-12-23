@@ -1,0 +1,22 @@
+[package]
+name = "hb_goals"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_boardtime = { path = "../boardtime" }
+hb_court = { path = "../court" }
+hb_events = { path = "../events" }
+hb_identity = { path = "../identity" }
+hb_rundir = { path = "../rundir" }
+hb_teams = { path = "../teams" }
+hb_tracks = { path = "../tracks" }
+hb_gocompat = { path = "../gocompat" }
+
+[dev-dependencies]
+tempfile = "3"
+hb_testutil = { path = "../testutil" }

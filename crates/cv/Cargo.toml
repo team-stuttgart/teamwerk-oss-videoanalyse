@@ -1,0 +1,11 @@
+[package]
+name = "hb_cv"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+zune-jpeg = "0.5"
+zune-core = "0.5"

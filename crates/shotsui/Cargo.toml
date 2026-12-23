@@ -1,0 +1,24 @@
+[package]
+name = "hb_shotsui"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_annotate = { path = "../annotate" }
+hb_camera = { path = "../camera" }
+hb_court = { path = "../court" }
+hb_cv = { path = "../cv" }
+hb_events = { path = "../events" }
+hb_geometry = { path = "../geometry" }
+hb_la = { path = "../la" }
+hb_rundir = { path = "../rundir" }
+hb_shots = { path = "../shots" }
+hb_shotviz = { path = "../shotviz" }
+hb_timesync = { path = "../timesync" }
+hb_usererr = { path = "../usererr" }
+hb_vision = { path = "../vision" }
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,17 @@
+[package]
+name = "hb_trackviz"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_court = { path = "../court" }
+hb_cv = { path = "../cv" }
+hb_geometry = { path = "../geometry" }
+hb_gocompat = { path = "../gocompat" }
+hb_rundir = { path = "../rundir" }
+hb_tracks = { path = "../tracks" }
+hb_vision = { path = "../vision" }

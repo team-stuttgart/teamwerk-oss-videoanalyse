@@ -1,0 +1,13 @@
+[package]
+name = "hb_balltrack"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_gocompat = { path = "../gocompat" }
+
+[dev-dependencies]
+serde.workspace = true
+hb_testutil = { path = "../testutil" }

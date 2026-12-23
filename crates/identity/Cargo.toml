@@ -1,0 +1,17 @@
+[package]
+name = "hb_identity"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hb_teams = { path = "../teams" }
+hb_tracks = { path = "../tracks" }
+hb_gocompat = { path = "../gocompat" }
+
+[dev-dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hb_testutil = { path = "../testutil" }
+hb_detections = { path = "../detections" }

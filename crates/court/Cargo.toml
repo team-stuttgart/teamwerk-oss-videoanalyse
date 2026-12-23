@@ -1,0 +1,8 @@
+[package]
+name = "hb_court"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hb_la = { path = "../la" }

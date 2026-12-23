@@ -1,0 +1,16 @@
+[package]
+name = "hb_vision"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_cv = { path = "../cv" }
+hb_video = { path = "../video" }
+hb_rundir = { path = "../rundir" }
+hb_usererr = { path = "../usererr" }
+minifb = "0.28"
+
+[dev-dependencies]
+hb_testutil = { path = "../testutil" }

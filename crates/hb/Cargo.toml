@@ -1,0 +1,57 @@
+[package]
+name = "hb"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "hb"
+path = "src/main.rs"
+
+[features]
+# Embed hb-sam3 and its bundles (tar.gz named by HB_PAYLOAD) into the binary.
+payload = ["hb_assets/payload"]
+
+[dependencies]
+serde_json.workspace = true
+hb_assets = { path = "../assets" }
+anyhow.workspace = true
+hb_usererr = { path = "../usererr" }
+hb_cliutil = { path = "../cliutil" }
+hb_rundir = { path = "../rundir" }
+hb_ballcmd = { path = "../ballcmd" }
+hb_solve = { path = "../solve" }
+hb_possession = { path = "../possession" }
+hb_sam3 = { path = "../sam3" }
+hb_possessionui = { path = "../possessionui" }
+hb_annotate = { path = "../annotate" }
+hb_shotsui = { path = "../shotsui" }
+hb_stats = { path = "../stats" }
+hb_phases = { path = "../phases" }
+hb_scenes = { path = "../scenes" }
+hb_clips = { path = "../clips" }
+hb_report = { path = "../report" }
+hb_detectapi = { path = "../detectapi" }
+hb_doctor = { path = "../doctor" }
+hb_setup = { path = "../setup" }
+hb_modeldir = { path = "../modeldir" }
+hb_goalscmd = { path = "../goalscmd" }
+hb_track = { path = "../track" }
+hb_tracker = { path = "../tracker" }
+hb_infer = { path = "../infer" }
+hb_corners = { path = "../corners" }
+hb_scoreboard = { path = "../scoreboard" }
+hb_overlay = { path = "../overlay" }
+hb_trackviz = { path = "../trackviz" }
+hb_analysis = { path = "../analysis" }
+hb_detect = { path = "../detect" }
+hb_inspect = { path = "../inspect" }
+hb_keyframes = { path = "../keyframes" }
+hb_players = { path = "../players" }
+hb_analyze = { path = "../analyze" }
+hb_gocompat = { path = "../gocompat" }
+hb_library = { path = "../library" }
+hb_teamwerk = { path = "../teamwerk" }
+hb_court = { path = "../court" }
+hb_vision = { path = "../vision" }
+serde.workspace = true

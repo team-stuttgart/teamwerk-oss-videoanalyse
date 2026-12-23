@@ -1,0 +1,21 @@
+[package]
+name = "hb_possessionui"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+hb_annotate = { path = "../annotate" }
+hb_cv = { path = "../cv" }
+hb_gocompat = { path = "../gocompat" }
+hb_detections = { path = "../detections" }
+hb_geometry = { path = "../geometry" }
+hb_possession = { path = "../possession" }
+hb_rundir = { path = "../rundir" }
+hb_tracks = { path = "../tracks" }
+hb_usererr = { path = "../usererr" }
+hb_vision = { path = "../vision" }
+
+[dev-dependencies]
+tempfile = "3"

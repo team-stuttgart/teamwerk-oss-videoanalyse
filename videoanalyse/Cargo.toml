@@ -1,0 +1,23 @@
+[package]
+name = "teamwerk-videoanalyse"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.95"
+description = "TeamWERK-VideoAnalyse: Spieleliste, Video, Zeitleiste, Szenen und Statistik für Handball-Runs"
+publish = false
+
+# Versionen exakt wie in ../opencad (Cargo.toml dort, ADR 0004).
+[dependencies]
+eframe = { version = "=0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu", "x11", "wayland"] }
+egui = { version = "=0.37.0", default-features = false, features = ["default_fonts", "monochrome_emoji_fonts"] }
+serde = { version = "=1.0.230", default-features = false, features = ["std", "derive"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
+hb_matchstats = { path = "../crates/matchstats" }
+hb_scenes = { path = "../crates/scenes" }
+hb_goals = { path = "../crates/goals" }
+hb_rundir = { path = "../crates/rundir" }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+

@@ -1,0 +1,14 @@
+[package]
+name = "hb_camera"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hb_la = { path = "../la" }
+serde.workspace = true
+
+[dev-dependencies]
+hb_synth = { path = "../synth" }
+hb_court = { path = "../court" }
+hb_gorand = { path = "../gorand" }
