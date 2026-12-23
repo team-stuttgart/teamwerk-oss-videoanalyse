@@ -133,6 +133,7 @@ if [ "$ARCH" = x64 ]; then
     > "$APP/Contents/Resources/onnxruntime/SOURCE"
 fi
 cp "$FFMPEG_DIR/ffmpeg" "$APP/Contents/MacOS/ffmpeg"
+cp LICENSE "$APP/Contents/Resources/LICENSE"
 cp "$FFMPEG_DIR/$FF.LICENSE" "$APP/Contents/Resources/ffmpeg/LICENSE"
 cp "$FFMPEG_DIR/$FF.README" "$APP/Contents/Resources/ffmpeg/README"
 printf 'ffmpeg %s aus %s\n' "$FFMPEG_TAG" "$FFMPEG_BASE" > "$APP/Contents/Resources/ffmpeg/SOURCE"

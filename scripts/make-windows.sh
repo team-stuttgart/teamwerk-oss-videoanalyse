@@ -112,6 +112,7 @@ unzip -q -j -o "$DEPS/directml-$DML_VERSION.nupkg" 'LICENSE.txt' -d "$OUT/lizenz
 for dll in msvcp140.dll msvcp140_1.dll vcruntime140.dll vcruntime140_1.dll; do
   unzip -q -j -o "$DEPS/vcrt-$VCRT_VERSION.vsix" "Contents/VC/Redist/MSVC/*/x64/Microsoft.VC143.CRT/$dll" -d "$OUT"
 done
+cp LICENSE "$OUT/lizenzen/LICENSE"
 cp "$DEPS/win32-x64.LICENSE" "$OUT/lizenzen/ffmpeg/LICENSE"
 cp "$DEPS/win32-x64.README" "$OUT/lizenzen/ffmpeg/README"
 printf 'ffmpeg %s aus %s\n' "$FFMPEG_TAG" "$FFMPEG_BASE" > "$OUT/lizenzen/ffmpeg/SOURCE"
