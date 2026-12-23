@@ -1615,7 +1615,7 @@ dependencies = [
 
 [[package]]
 name = "hb"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_analysis",
@@ -1663,7 +1663,7 @@ dependencies = [
 
 [[package]]
 name = "hb_analysis"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -1682,7 +1682,7 @@ dependencies = [
 
 [[package]]
 name = "hb_analyze"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1694,7 +1694,7 @@ dependencies = [
 
 [[package]]
 name = "hb_annotate"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_annotations",
@@ -1714,7 +1714,7 @@ dependencies = [
 
 [[package]]
 name = "hb_annotations"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_court",
@@ -1725,7 +1725,7 @@ dependencies = [
 
 [[package]]
 name = "hb_assets"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "flate2",
@@ -1737,7 +1737,7 @@ dependencies = [
 
 [[package]]
 name = "hb_ball"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_gocompat",
  "hb_mathrand",
@@ -1747,7 +1747,7 @@ dependencies = [
 
 [[package]]
 name = "hb_ballcmd"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_ball",
@@ -1764,7 +1764,7 @@ dependencies = [
 
 [[package]]
 name = "hb_ballistics"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_gocompat",
  "hb_la",
@@ -1776,7 +1776,7 @@ dependencies = [
 
 [[package]]
 name = "hb_balltrack"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -1786,7 +1786,7 @@ dependencies = [
 
 [[package]]
 name = "hb_boardtime"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -1797,7 +1797,7 @@ dependencies = [
 
 [[package]]
 name = "hb_bundle"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -1808,7 +1808,7 @@ dependencies = [
 
 [[package]]
 name = "hb_camera"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_court",
  "hb_gorand",
@@ -1819,7 +1819,7 @@ dependencies = [
 
 [[package]]
 name = "hb_clips"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "ab_glyph",
  "anyhow",
@@ -1836,7 +1836,7 @@ dependencies = [
 
 [[package]]
 name = "hb_cliutil"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -1844,7 +1844,7 @@ dependencies = [
 
 [[package]]
 name = "hb_corners"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -1864,14 +1864,14 @@ dependencies = [
 
 [[package]]
 name = "hb_court"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_la",
 ]
 
 [[package]]
 name = "hb_cv"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "image",
@@ -1881,7 +1881,7 @@ dependencies = [
 
 [[package]]
 name = "hb_detect"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -1903,7 +1903,7 @@ dependencies = [
 
 [[package]]
 name = "hb_detectapi"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -1922,7 +1922,7 @@ dependencies = [
 
 [[package]]
 name = "hb_detections"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -1941,7 +1941,7 @@ dependencies = [
 
 [[package]]
 name = "hb_doctor"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_assets",
@@ -1954,7 +1954,7 @@ dependencies = [
 
 [[package]]
 name = "hb_events"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -1968,7 +1968,7 @@ dependencies = [
 
 [[package]]
 name = "hb_geometry"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -1982,7 +1982,7 @@ dependencies = [
 
 [[package]]
 name = "hb_goals"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_boardtime",
@@ -2001,7 +2001,7 @@ dependencies = [
 
 [[package]]
 name = "hb_goalscmd"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_detections",
@@ -2017,7 +2017,7 @@ dependencies = [
 
 [[package]]
 name = "hb_gocompat"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "serde",
@@ -2026,11 +2026,11 @@ dependencies = [
 
 [[package]]
 name = "hb_gorand"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "hb_identity"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_detections",
@@ -2044,7 +2044,7 @@ dependencies = [
 
 [[package]]
 name = "hb_infer"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -2056,7 +2056,7 @@ dependencies = [
 
 [[package]]
 name = "hb_inspect"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_court",
@@ -2073,7 +2073,7 @@ dependencies = [
 
 [[package]]
 name = "hb_jersey"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_cv",
@@ -2090,7 +2090,7 @@ dependencies = [
 
 [[package]]
 name = "hb_keyframes"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_bundle",
@@ -2110,7 +2110,7 @@ dependencies = [
 
 [[package]]
 name = "hb_kfdata"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_bundle",
@@ -2125,7 +2125,7 @@ dependencies = [
 
 [[package]]
 name = "hb_kfgraph"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_bundle",
  "hb_camera",
@@ -2136,7 +2136,7 @@ dependencies = [
 
 [[package]]
 name = "hb_la"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "nalgebra",
  "serde",
@@ -2144,7 +2144,7 @@ dependencies = [
 
 [[package]]
 name = "hb_library"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2169,22 +2169,22 @@ dependencies = [
 
 [[package]]
 name = "hb_matchstats"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "hb_mathrand"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "hb_modeldir"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "tempfile",
 ]
 
 [[package]]
 name = "hb_mot"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_gocompat",
  "hb_mathrand",
@@ -2195,7 +2195,7 @@ dependencies = [
 
 [[package]]
 name = "hb_npz"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "flate2",
@@ -2203,7 +2203,7 @@ dependencies = [
 
 [[package]]
 name = "hb_overlay"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -2218,7 +2218,7 @@ dependencies = [
 
 [[package]]
 name = "hb_patterns"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_gocompat",
  "hb_tracks",
@@ -2226,7 +2226,7 @@ dependencies = [
 
 [[package]]
 name = "hb_phases"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_boardtime",
@@ -2244,7 +2244,7 @@ dependencies = [
 
 [[package]]
 name = "hb_players"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -2272,7 +2272,7 @@ dependencies = [
 
 [[package]]
 name = "hb_possession"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_cliutil",
@@ -2288,7 +2288,7 @@ dependencies = [
 
 [[package]]
 name = "hb_possessionui"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_annotate",
@@ -2306,7 +2306,7 @@ dependencies = [
 
 [[package]]
 name = "hb_registration"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_camera",
  "hb_gorand",
@@ -2316,7 +2316,7 @@ dependencies = [
 
 [[package]]
 name = "hb_report"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_balltrack",
@@ -2336,7 +2336,7 @@ dependencies = [
 
 [[package]]
 name = "hb_rundir"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_gocompat",
@@ -2347,7 +2347,7 @@ dependencies = [
 
 [[package]]
 name = "hb_sam3"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_assets",
@@ -2359,7 +2359,7 @@ dependencies = [
 
 [[package]]
 name = "hb_scenes"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_boardtime",
@@ -2381,7 +2381,7 @@ dependencies = [
 
 [[package]]
 name = "hb_scoreboard"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_boardtime",
@@ -2400,7 +2400,7 @@ dependencies = [
 
 [[package]]
 name = "hb_setup"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_modeldir",
@@ -2412,7 +2412,7 @@ dependencies = [
 
 [[package]]
 name = "hb_shotgeo"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_camera",
  "hb_court",
@@ -2422,7 +2422,7 @@ dependencies = [
 
 [[package]]
 name = "hb_shots"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -2440,7 +2440,7 @@ dependencies = [
 
 [[package]]
 name = "hb_shotsui"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_annotate",
@@ -2461,7 +2461,7 @@ dependencies = [
 
 [[package]]
 name = "hb_shotviz"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -2479,7 +2479,7 @@ dependencies = [
 
 [[package]]
 name = "hb_solve"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_annotations",
@@ -2501,7 +2501,7 @@ dependencies = [
 
 [[package]]
 name = "hb_stats"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_court",
@@ -2521,7 +2521,7 @@ dependencies = [
 
 [[package]]
 name = "hb_synth"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_bundle",
@@ -2536,7 +2536,7 @@ dependencies = [
 
 [[package]]
 name = "hb_teams"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_detections",
@@ -2551,7 +2551,7 @@ dependencies = [
 
 [[package]]
 name = "hb_teamwerk"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2570,14 +2570,14 @@ dependencies = [
 
 [[package]]
 name = "hb_testutil"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "hb_timesync"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_events",
@@ -2587,7 +2587,7 @@ dependencies = [
 
 [[package]]
 name = "hb_track"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hb_camera",
  "hb_geometry",
@@ -2596,7 +2596,7 @@ dependencies = [
 
 [[package]]
 name = "hb_tracker"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_camera",
@@ -2614,7 +2614,7 @@ dependencies = [
 
 [[package]]
 name = "hb_tracks"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_cliutil",
@@ -2626,7 +2626,7 @@ dependencies = [
 
 [[package]]
 name = "hb_trackviz"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_court",
@@ -2642,14 +2642,14 @@ dependencies = [
 
 [[package]]
 name = "hb_usererr"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
 ]
 
 [[package]]
 name = "hb_video"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "block2 0.6.2",
@@ -2674,7 +2674,7 @@ dependencies = [
 
 [[package]]
 name = "hb_vision"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "hb_cv",
@@ -4917,7 +4917,7 @@ dependencies = [
 
 [[package]]
 name = "teamwerk-videoanalyse"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "eframe",
  "egui",
