@@ -1,5 +1,5 @@
 //! Cross-check of hb_shots + hb_shotviz against Go golden output (scenario of a throwaway
-//! Go test on the Leonberg fixture geometry; see VALIDATION.md). Skips without the
+//! Go test on the local fixture geometry). Skips without the
 //! golden file (testdata/local is personal data and not committed).
 
 use hb_shots::REPORT_LAG_S;

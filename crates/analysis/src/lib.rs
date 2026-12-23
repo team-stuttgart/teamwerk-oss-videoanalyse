@@ -18,7 +18,7 @@ use hb_shotviz::{ScoreChange, Shot};
 use hb_usererr::user_err;
 use hb_vision::{Color, MatU8, bgr};
 
-/// The BGR team colours; documented in README.md ("Farblegende Wurfanalyse"). Unknown
+/// The BGR team colours; documented in docs/development/cli.md. Unknown
 /// sides get the zero colour, like a missing Go map entry.
 pub fn team_color(side: &str) -> Color {
     match side {

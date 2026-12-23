@@ -20,7 +20,7 @@ const WINDOW: &str = "hb possession-label";
 /// GTFile is the ground truth file in the run directory.
 pub const GT_FILE: &str = "possession_gt.csv";
 
-/// KeyHelp is the single source for the key bindings: side bar and README.md.
+/// KeyHelp is the single source for the key bindings: side bar and docs/development/cli.md.
 pub const KEY_HELP: [[&str; 2]; 10] = [
     ["Klick auf Spieler", "Ballhalter"],
     ["Klick daneben", "Ball frei an dieser Stelle"],

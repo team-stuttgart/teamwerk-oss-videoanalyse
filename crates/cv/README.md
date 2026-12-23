@@ -1,13 +1,12 @@
 # hb_cv
 
-Pure-Rust replacement for the OpenCV 4.13 functions hb calls through gocv. Only the code
-paths hb uses are implemented (depths, channel counts, interpolation, border modes as in
-`grep -rn 'gocv\.' internal/`).
+Pure-Rust replacement for the OpenCV 4.13 functions `hb` needs. `hb` was ported from Go and
+OpenCV; this crate reproduces the old results. Only the code paths in use are implemented
+(depths, channel counts, interpolation, border modes).
 
 ## Which OpenCV is the reference
 
-The Go tool links the OpenCV built by `make opencv` (`~/.local/opencv/4.13.0-onnx`). On
-arm64 that build contains two HALs, consulted before OpenCV's own code: **KleidiCV**
+The reference is OpenCV 4.13.0 on arm64. That build contains two HALs, consulted before OpenCV's own code: **KleidiCV**
 (first) and **carotene** (second). They round differently from OpenCV's generic code, so
 this crate reproduces the dispatch:
 
@@ -36,10 +35,10 @@ this crate reproduces the dispatch:
 | `calcOpticalFlowPyrLK` | `buildOpticalFlowPyramid` (pyrDown, reflect-101 padding by the window), Scharr derivatives (KleidiCV, integer), the NEON branch of `LKTrackerInvoker` (lane-wise float accumulators) |
 | `SIFT::create(n)->detectAndCompute` | `enable_precise_upscale = false` (KleidiCV `resize_linear_f32` 2x), softfloat Gaussian kernels, float separable blur, KleidiCV `exp_f32`, carotene `phase` / `magnitude` (bit-exact `FRECPE`/`FRSQRTE` emulation in `neon.rs`), libc++ `sort` / `nth_element` / `partition` order |
 | `FlannBasedMatcher(KDTreeIndexParams(5), SearchParams(64)).knnMatch(k=2)` | randomized KD-tree with OpenCV's `cv::theRNG()` (MWC), `randShuffle`, libc++ heap order; per-thread RNG state and pooled heap capacity in `FlannState` |
-| `internal/vision` helpers | `vision.rs` (`Text`, `TextOutlined`, `FillRectBlend`, `PasteBlend`, `CopyInto`, `PolylinesAA`, `KLTPairs`, `SIFTFeatures`, `MatchSIFT`, `Remap`, `Sharpness`, ...) |
+| helpers of the former vision package | `vision.rs` (`Text`, `TextOutlined`, `FillRectBlend`, `PasteBlend`, `CopyInto`, `PolylinesAA`, `KLTPairs`, `SIFTFeatures`, `MatchSIFT`, `Remap`, `Sharpness`, ...) |
 
 FLANN caveat: OpenCV draws the KD-tree randomness from a thread-local RNG that is never
-reseeded, so the Go tool's matches depend on which OS thread runs the cgo call and on what
+reseeded, so matches depend on which OS thread runs the call and on what
 that thread matched before (about 1-1.5 % of the ratio-test pairs change between RNG
 states on a keyframe pair). `match_flann` keeps one state per Rust thread, which equals
 OpenCV when all matching runs on one thread; `match_flann_with_state` takes the state
@@ -56,21 +55,20 @@ keyframe) and JPEG encoding (bytes differ; quality semantics kept). PNG is lossl
 ## Golden tests
 
 ```bash
-cd rust
 cargo test -p hb_cv --release --test golden -- --nocapture     # core ops
 cargo test -p hb_cv --release --test draw -- --nocapture       # drawing, vision helpers
 cargo test -p hb_cv --release --test features -- --nocapture   # KLT, SIFT, FLANN
 ```
 
 - `testdata/*.bin`: synthetic inputs and OpenCV outputs (in git, about 5 MB).
-- `testdata/local/*.bin`: derived from a real keyframe of the Leonberg fixture and larger
+- `testdata/local/*.bin`: derived from a real keyframe and larger
   stress cases (git-ignored). Tests that need them skip with a note when they are missing.
 
-Regenerate both (needs the OpenCV prefix above and a C++17 compiler):
+Regenerate both (needs OpenCV 4.13.0, set `OPENCV_PREFIX`, and a C++17 compiler):
 
 ```bash
-rust/crates/cv/golden/gen.sh [path/to/keyframe.jpg [path/to/keyframe2.jpg]]
-ONLY="draw feat" rust/crates/cv/golden/gen.sh   # only some generators
+crates/cv/golden/gen.sh [path/to/keyframe.jpg [path/to/keyframe2.jpg]]
+ONLY="draw feat" crates/cv/golden/gen.sh   # only some generators
 ```
 
 Generators: `gen.cpp` (core ops), `gen_draw.cpp` (drawing, vision helpers),

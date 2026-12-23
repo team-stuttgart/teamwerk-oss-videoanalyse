@@ -18,7 +18,7 @@ use hb_usererr::user_err;
 use hb_vision::{self as vision, Color, bgr};
 
 /// KeyHelp is the single source for the key bindings: shown in the side bar and
-/// documented in README.md.
+/// documented in docs/development/cli.md.
 pub const KEY_HELP: [[&str; 2]; 12] = [
     ["Pfeil links/rechts, a/d", "Schluesselbild wechseln"],
     ["n / p", "naechster / vorheriger Katalogpunkt"],
