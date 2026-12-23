@@ -40,3 +40,10 @@ commit match data to this repository.
 The recognition models have their own licences, see
 [Development](docs/development/README.md#models-and-licences). The Re-ID weights are cleared only for
 research and non-commercial use.
+
+## Licence
+
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only), like
+[TeamWERK](https://github.com/team-stuttgart/teamwerk-oss). If you pass on a changed version, you must
+offer its source code as well. Bundled programs (ffmpeg, ONNX Runtime, DirectML) and the fonts keep their
+own licences; their texts come with every package.
