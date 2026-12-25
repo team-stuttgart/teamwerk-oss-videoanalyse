@@ -1,6 +1,6 @@
 [package]
 name = "teamwerk-videoanalyse"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2024"
 rust-version = "1.95"
 description = "TeamWERK-VideoAnalyse: Spieleliste, Video, Zeitleiste, Szenen und Statistik für Handball-Runs"
