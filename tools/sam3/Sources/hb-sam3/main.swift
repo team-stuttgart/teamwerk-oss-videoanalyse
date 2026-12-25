@@ -4,6 +4,10 @@
 //                  [--text ball] [--threshold 0.5]
 //       stdout: CSV "frame,time_s,x1,y1,x2,y2,score" (Bildpixel), eine Zeile je Fund
 //       stderr: Fortschritt und Zeiten
+//   hb-sam3 serve --weights DIR --video FILE [--text ball] [--threshold 0.5]
+//       stdin: je Zeile "<Nummer>,<Zeit in s>" eines Bildes, beliebige Reihenfolge; gesucht
+//       wird nach der Zeit, die Nummer kommt nur zurück
+//       stdout: je Nummer die CSV-Zeilen wie bei detect, dann "end,<Nummer>"
 //   hb-sam3 bench --weights DIR --video FILE [--from N] [--frames 5] [--text ball]
 //       misst Laden, Encoder und Erkennung je Bild (stderr), Ergebnis-Zeile auf stdout:
 //       "bench load_s=.. encode_ms=.. detect_ms=.. frames=.."
@@ -45,35 +49,100 @@ struct Options {
     }
 }
 
-/// Sequential frames of the video track with presentation times.
+/// Frames of the video track with presentation times, in order.
 final class FrameReader {
-    let reader: AVAssetReader
-    let output: AVAssetReaderTrackOutput
+    /// Decoding this much video (s) in passing is cheaper than opening a new reader.
+    static let skipAhead = 4.0
+    /// Frames before the wanted one a new reader starts with (s): its first frame carries the
+    /// start time instead of its own.
+    static let lead = 0.2
+    /// Times agree within this (s); the caller's are rounded to milliseconds.
+    static let sameTime = 0.002
+
+    let asset: AVURLAsset
+    let track: AVAssetTrack
+    var reader: AVAssetReader
+    var output: AVAssetReaderTrackOutput
     var index = -1
+    /// time of the last frame read
+    var time = -1.0
 
     init(path: String) async throws {
-        let asset = AVURLAsset(url: URL(fileURLWithPath: path))
-        guard let track = try await asset.loadTracks(withMediaType: .video).first else {
+        asset = AVURLAsset(url: URL(fileURLWithPath: path))
+        guard let t = try await asset.loadTracks(withMediaType: .video).first else {
             throw Failure(description: "keine Videospur: \(path)")
         }
-        reader = try AVAssetReader(asset: asset)
-        output = AVAssetReaderTrackOutput(
-            track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
-        output.alwaysCopiesSampleData = false
-        reader.add(output)
-        guard reader.startReading() else {
-            throw Failure(description: "Video nicht lesbar: \(reader.error?.localizedDescription ?? "?")")
-        }
+        track = t
+        (reader, output) = try Self.open(asset, track, from: 0)
     }
 
-    /// Next frame (index, time in s, image); nil at the end.
+    static func open(_ asset: AVAsset, _ track: AVAssetTrack, from: Double) throws
+        -> (AVAssetReader, AVAssetReaderTrackOutput)
+    {
+        let r = try AVAssetReader(asset: asset)
+        let o = AVAssetReaderTrackOutput(
+            track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+        o.alwaysCopiesSampleData = false
+        r.add(o)
+        if from > 0 {
+            r.timeRange = CMTimeRange(start: CMTime(seconds: from, preferredTimescale: 90000), end: .positiveInfinity)
+        }
+        guard r.startReading() else {
+            throw Failure(description: "Video nicht lesbar: \(r.error?.localizedDescription ?? "?")")
+        }
+        return (r, o)
+    }
+
+    /// Next frame (index, time in s, image); nil at the end. The index holds until `frame(at:)`.
     func next() -> (Int, Double, CVPixelBuffer)? {
         while let sample = output.copyNextSampleBuffer() {
             guard let buf = CMSampleBufferGetImageBuffer(sample) else { continue }
             index += 1
-            return (index, CMSampleBufferGetPresentationTimeStamp(sample).seconds, buf)
+            time = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+            return (index, time, buf)
         }
         return nil
+    }
+
+    /// The frame shown from time `t` on, without decoding everything before it. By time, not by
+    /// number: the decoder adds a frame for an empty edit at the start of the file, so numbers
+    /// cannot be told from the samples; times also hold with a variable frame rate.
+    func frame(at t: Double) throws -> CVPixelBuffer {
+        if t <= time + Self.sameTime || t > time + Self.skipAhead {
+            reader.cancelReading()
+            (reader, output) = try Self.open(asset, track, from: t - Self.lead)
+        }
+        while let (_, pts, buf) = next(), pts <= t + Self.sameTime {
+            if pts >= t - Self.sameTime { return buf }
+        }
+        throw Failure(description: String(format: "kein Bild bei %.3f s im Video", t))
+    }
+}
+
+func loadModel(_ o: Options) async throws -> SAM31Model {
+    try await SAM31Model.load(from: URL(fileURLWithPath: try o.str("weights"), isDirectory: true))
+}
+
+func row(_ i: Int, _ t: Double, _ d: Detection) -> String {
+    let b = d.box
+    return String(format: "%d,%.4f,%.1f,%.1f,%.1f,%.1f,%.3f", i, t, b.minX, b.minY, b.maxX, b.maxY, d.score)
+}
+
+/// One process for many short windows: the caller asks for frame after frame and stops where
+/// it knows enough.
+func serve(_ o: Options) async throws {
+    let text = try o.str("text", "ball"), threshold = try o.float("threshold", 0.5)
+    let model = try await loadModel(o)
+    let frames = try await FrameReader(path: try o.str("video"))
+    while let line = readLine() {
+        let f = line.split(separator: ",")
+        guard f.count == 2, let n = Int(f[0]), let t = Double(f[1]) else {
+            throw Failure(description: "Frame,Zeit erwartet: \(line)")
+        }
+        let feat = try await model.encode(.pixelBuffer(try frames.frame(at: t)))
+        for d in try await model.detect(feat, text: text, scoreThreshold: threshold) { print(row(n, t, d)) }
+        print("end,\(n)")
+        fflush(stdout)
     }
 }
 
@@ -81,7 +150,7 @@ func detect(_ o: Options) async throws {
     let from = try o.int("from", 0), to = try o.int("to", Int.max), step = max(1, try o.int("step", 5))
     let text = try o.str("text", "ball"), threshold = try o.float("threshold", 0.5)
     let t0 = Date()
-    let model = try await SAM31Model.load(from: URL(fileURLWithPath: try o.str("weights"), isDirectory: true))
+    let model = try await loadModel(o)
     log(String(format: "Modell geladen in %.1f s", Date().timeIntervalSince(t0)))
     let frames = try await FrameReader(path: try o.str("video"))
     print("frame,time_s,x1,y1,x2,y2,score")
@@ -95,10 +164,7 @@ func detect(_ o: Options) async throws {
         let feat = try await model.encode(.pixelBuffer(buf))
         let dets = try await model.detect(feat, text: text, scoreThreshold: threshold)
         spent += Date().timeIntervalSince(t1)
-        for d in dets {
-            let b = d.box
-            print(String(format: "%d,%.4f,%.1f,%.1f,%.1f,%.1f,%.3f", i, t, b.minX, b.minY, b.maxX, b.maxY, d.score))
-        }
+        for d in dets { print(row(i, t, d)) }
         done += 1
         if done % 25 == 0 {
             fflush(stdout)
@@ -115,7 +181,7 @@ func bench(_ o: Options) async throws {
     let from = try o.int("from", 0), n = try o.int("frames", 5)
     let text = try o.str("text", "ball")
     let t0 = Date()
-    let model = try await SAM31Model.load(from: URL(fileURLWithPath: try o.str("weights"), isDirectory: true))
+    let model = try await loadModel(o)
     let load = Date().timeIntervalSince(t0)
     let frames = try await FrameReader(path: try o.str("video"))
     var enc = 0.0, det = 0.0, k = 0, found = 0
@@ -143,12 +209,13 @@ func bench(_ o: Options) async throws {
 
 let args = CommandLine.arguments.dropFirst()
 do {
-    guard let cmd = args.first else { throw Failure(description: "Befehl fehlt: detect | bench") }
+    guard let cmd = args.first else { throw Failure(description: "Befehl fehlt: detect | serve | bench") }
     let o = try Options(args.dropFirst())
     switch cmd {
     case "detect": try await detect(o)
+    case "serve": try await serve(o)
     case "bench": try await bench(o)
-    case "version": print("hb-sam3 1")
+    case "version": print("hb-sam3 2")
     default: throw Failure(description: "unbekannter Befehl \(cmd)")
     }
 } catch {

@@ -32,8 +32,8 @@ fn default_time(name: &str) -> Option<Guess> {
         "ball" => (2.0, 0.005),
         "scoreboard" => (10.0, 0.1),
         "goals" => (5.0, 0.16),
-        // SAM 3.1 on ~2.3 s per goal, about 1 s per frame
-        "corners" => (10.0, 0.9),
+        // SAM 3.1 on ~40 frames per goal, about 1 s per frame (M6)
+        "corners" => (10.0, 0.6),
         "phases" => (1.0, 0.001),
         "stats" => (1.0, 0.006),
         "scenes" => (1.0, 0.001),

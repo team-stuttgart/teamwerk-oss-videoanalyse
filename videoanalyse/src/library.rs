@@ -2119,7 +2119,7 @@ impl Library {
                             let (text, tip) = if on {
                                 (
                                     "Einschalten",
-                                    "Läuft dann mit der Analyse. Dauert lange: bei „Torecken schätzen“ etwa 1 s je Bild, gut eine Stunde für ein Spiel.",
+                                    "Läuft dann mit der Analyse. Dauert lange: bei „Torecken schätzen“ ab etwa einer halben Stunde für ein Spiel, je nach Mac.",
                                 )
                             } else {
                                 (
