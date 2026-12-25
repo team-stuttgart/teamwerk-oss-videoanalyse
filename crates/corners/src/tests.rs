@@ -47,3 +47,41 @@ fn fixtures_seen_before_the_shot_are_dropped() {
     assert!(kept.iter().all(|h| h.h < 1.0), "{kept:?}");
     assert_eq!(suggest(&kept).unwrap().corner, 1);
 }
+
+// Looking on after `settled` never changes the suggestion, whatever comes.
+#[test]
+fn settled_answers_stay() {
+    let mut seed = 1u64;
+    let mut rnd = |n: u64| {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) % n
+    };
+    let place = |s: Option<Suggestion>, latest: f64| s.filter(|s| s.time_s <= latest).map(|s| (s.frame, s.b, s.h));
+    let (mut early, mut found) = (0, 0);
+    for round in 0..3000 {
+        let latest = if round % 3 == 0 { f64::INFINITY } else { 20.0 / 25.0 };
+        let mut all = Vec::new();
+        for f in 0..50 {
+            for _ in 0..rnd(3) {
+                // a few places, so that steady runs and jumps both happen
+                all.push(hit(f, 0.3 + 0.7 * rnd(3) as f64 + 0.01 * rnd(20) as f64, 0.5));
+            }
+        }
+        let end = place(suggest(&all), latest);
+        found += end.is_some() as i32;
+        for f in 0..50 {
+            let seen: Vec<Hit> = all.iter().filter(|h| h.frame <= f).copied().collect();
+            if settled(&seen, f as f64 / 25.0, latest) {
+                assert_eq!(place(suggest(&seen), latest), end, "round {round}, frame {f}");
+                early += 1;
+            }
+        }
+    }
+    assert!(early > 1000 && found > 1000, "{early} {found}");
+}
+
+#[test]
+fn looked_ranges() {
+    assert_eq!(ranges_of(&[3, 4, 5, 9, 11, 12].into()), [[3, 5], [9, 9], [11, 12]]);
+    assert!(ranges_of(&BTreeSet::new()).is_empty());
+}

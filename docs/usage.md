@@ -103,8 +103,8 @@ step; the estimates improve with every run.
   *Analysieren* does that.
 - *Verwerfen …* discards a step and everything that depends on it. Your manual work is kept unless you
   select it too.
-- *Torecken schätzen* is optional: it suggests the corner for every goal, but takes more than an hour
-  per match.
+- *Torecken schätzen* is optional: it suggests the corner for every goal, but takes from about
+  half an hour per match, depending on the Mac.
 
 ## Reviewing scenes
 

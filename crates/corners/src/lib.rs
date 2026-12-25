@@ -1,11 +1,11 @@
 //! Corner suggestions of the goals (corners.json): where the ball entered the goal, from ball
-//! sightings around each goal. SAM 3.1 looks at every frame of a short window per goal (the
-//! run's ball search sees every 5th frame and misses most shots); ball.csv adds its
-//! sightings. Each sighting's viewing ray meets the attacked goal plane at (b, h); the
+//! sightings around each goal. SAM 3.1 looks frame by frame at a short window per goal (the
+//! run's ball search sees every 5th frame and misses most shots), until the answer is settled;
+//! ball.csv adds its sightings. Each sighting's viewing ray meets the attacked goal plane at (b, h); the
 //! suggestion is where the ball stays inside the goal over a few frames in a row (it arrived
 //! and lies in the net), as a corner 1–9 like `hb shots` gives for a click.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::io::ErrorKind;
 use std::path::Path;
@@ -91,8 +91,12 @@ pub struct GoalCorner {
     pub goal: String,
     pub from_frame: i64,
     pub to_frame: i64,
-    /// SAM 3.1 looked at every frame of the window
+    /// SAM 3.1 looked at the window, as far as the answer needed it
     pub sam: bool,
+    /// the frames SAM looked at, as ranges [first, last]; none in files from before 0.3.2,
+    /// where `sam` means the whole window
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub looked: Vec<[i64; 2]>,
     /// shot moment (report scorer) or goal moment the window is built around
     pub shot_s: f64,
     pub sightings: Vec<Sighting>,
@@ -173,7 +177,7 @@ pub fn suggest(hits: &[Hit]) -> Option<Suggestion> {
             if run.len() < RUN_MIN {
                 continue;
             }
-            let head = &run[..run.len().min(5)];
+            let head = &run[..run.len().min(HEAD)];
             let b = median(head.iter().map(|x| x.b).collect());
             let h = median(head.iter().map(|x| x.h).collect());
             let spread = run.iter().map(|x| (x.b - b).hypot(x.h - h)).fold(0.0, f64::max);
@@ -191,6 +195,23 @@ pub fn suggest(hits: &[Hit]) -> Option<Suggestion> {
         }
     }
     None
+}
+
+/// Frames the median of a suggestion is taken over.
+const HEAD: usize = 5;
+
+/// settled tells whether later frames can still change what `suggest` finds in `hits`, the
+/// hits up to `now`: the first steady run has all the frames its place is taken from, or no
+/// run is open any more and a new one would start after `latest`. (Only the length and spread
+/// of a run may still grow.)
+pub fn settled(hits: &[Hit], now: f64, latest: f64) -> bool {
+    // a run goes on only over gaps up to RUN_GAP_S
+    let closed = !hits.iter().any(|h| now - h.time_s <= RUN_GAP_S);
+    match suggest(hits) {
+        // an earlier start has failed by now, it would have at least as many frames
+        Some(s) => s.frames >= HEAD || s.time_s > latest || closed,
+        None => now > latest && closed,
+    }
 }
 
 /// Options of `hb corners`.
@@ -342,7 +363,6 @@ pub fn run(run_dir: &str, opt: &Options) -> Result<File> {
     let mut by_time: Vec<(f64, i64)> = geo.poses.values().map(|p| (p.time_s, p.frame)).collect();
     by_time.sort_by(|a, b| a.0.total_cmp(&b.0));
     let frame_at = |t: f64| by_time.partition_point(|x| x.0 < t);
-    let time_of: HashMap<i64, f64> = geo.poses.values().map(|p| (p.frame, p.time_s)).collect();
 
     // person boxes of the goal windows
     let windows: Vec<(f64, f64, f64)> = gf.goals.iter().filter_map(window).collect();
@@ -358,6 +378,7 @@ pub fn run(run_dir: &str, opt: &Options) -> Result<File> {
     let mut out = File { format_version: FORMAT_VERSION, goals: Vec::new() };
     let mut sam_ok = opt.sam;
     let mut sam_note = String::new();
+    let mut sam: Option<hb_sam3::Session> = None;
     for g in &gf.goals {
         let Some((t0, t1, shot_s)) = window(g) else { continue };
         if g.attack_goal_x == 0.0 {
@@ -376,50 +397,6 @@ pub fn run(run_dir: &str, opt: &Options) -> Result<File> {
             shot_s,
             ..Default::default()
         };
-        let mut gc_sam_new = false;
-        // SAM: reuse the window's detections when it did not move
-        if let Some(o) =
-            old.get(&g.seq).filter(|o| !opt.fresh && o.sam && o.from_frame == from_frame && o.to_frame == to_frame)
-        {
-            gc.sam = true;
-            gc.sightings.extend(o.sightings.iter().filter(|s| s.source == "sam").cloned());
-        } else if sam_ok {
-            let q = hb_sam3::Query {
-                video: run.video.path.clone(),
-                from: from_frame,
-                to: to_frame,
-                step: 1,
-                text: "ball".into(),
-                threshold: MIN_SCORE,
-                only: None,
-            };
-            let mut found = Vec::new();
-            let res = hb_sam3::detect(&q, |d| {
-                let (u, v) = d.center();
-                found.push(Sighting {
-                    frame: d.frame,
-                    time_s: time_of.get(&d.frame).copied().unwrap_or(d.time_s),
-                    u: round1(u),
-                    v: round1(v),
-                    size: round1((d.x2 - d.x1).max(d.y2 - d.y1)),
-                    score: (d.score * 1000.0).round() / 1000.0,
-                    source: "sam".into(),
-                });
-                Ok(())
-            });
-            match res {
-                Ok(()) => {
-                    gc.sam = true;
-                    gc.sightings.extend(found);
-                    gc_sam_new = true;
-                }
-                Err(e) => {
-                    // no SAM here (not the Apple-Silicon build, no weights): ball.csv only
-                    sam_ok = false;
-                    sam_note = e.to_string();
-                }
-            }
-        }
         for (&f, b) in ball.range(from_frame..=to_frame) {
             if !b.held && b.u.is_finite() && b.v.is_finite() {
                 gc.sightings.push(Sighting {
@@ -433,12 +410,66 @@ pub fn run(run_dir: &str, opt: &Options) -> Result<File> {
                 });
             }
         }
+        // frames SAM looked at in an earlier run are not looked at again
+        let mut looked: BTreeSet<i64> = BTreeSet::new();
+        if let Some(o) = old.get(&g.seq).filter(|o| !opt.fresh && o.sam) {
+            let whole = [[o.from_frame, o.to_frame]];
+            let ranges = if o.looked.is_empty() { &whole[..] } else { &o.looked[..] };
+            looked = ranges.iter().flat_map(|r| r[0]..=r[1]).filter(|f| (from_frame..=to_frame).contains(f)).collect();
+            gc.sightings.extend(o.sightings.iter().filter(|s| s.source == "sam" && looked.contains(&s.frame)).cloned());
+        }
+        let had = looked.len();
+        let only_after = shot_s - BEFORE_SHOT_MARGIN_S;
+        let latest = latest_entry(g);
+        let frames: Vec<(f64, i64)> = by_time[i0..i1].to_vec();
+        let split = frames.partition_point(|x| x.0 < only_after);
+        let (before, after) = frames.split_at(split);
+        let hits = |gc: &GoalCorner, until: f64| -> Vec<Hit> {
+            let all: Vec<Hit> = hits_of(gc, &geo, &held, &people).into_iter().filter(|h| h.time_s <= until).collect();
+            without_fixtures(&all, only_after)
+        };
+        // From the shot on until the answer is settled. The frames before the shot only show
+        // fixtures: they are looked at once there is something to drop, and may unsettle it.
+        let mut before_done = false;
+        let mut i = 0;
+        while sam_ok {
+            let now = if i == 0 { f64::NEG_INFINITY } else { after[i - 1].0 };
+            let done = i == after.len() || i > 0 && settled(&hits(&gc, now), now, latest);
+            let next: &[(f64, i64)] = if !done {
+                i += 1;
+                &after[i - 1..i]
+            } else if !before_done {
+                before_done = true;
+                let seen: BTreeSet<i64> = hits(&gc, now).iter().map(|h| h.frame).collect();
+                if seen.len() >= RUN_MIN { before } else { &[] }
+            } else {
+                break;
+            };
+            for &(t, f) in next {
+                if looked.contains(&f) {
+                    continue;
+                }
+                match look(&mut sam, &run.video.path, f, t) {
+                    Ok(found) => {
+                        gc.sightings.extend(found);
+                        looked.insert(f);
+                    }
+                    Err(e) => {
+                        // no SAM here (not the Apple-Silicon build, no weights): ball.csv only
+                        sam_ok = false;
+                        sam_note = e.to_string();
+                        break;
+                    }
+                }
+            }
+        }
+        gc.sam = !looked.is_empty();
+        gc.looked = ranges_of(&looked);
         gc.sightings.sort_by(|a, b| a.frame.cmp(&b.frame).then(b.score.total_cmp(&a.score)));
-        gc.suggestion = suggest(&without_fixtures(&hits_of(&gc, &geo, &held, &people), shot_s - BEFORE_SHOT_MARGIN_S))
-            .filter(|s| s.time_s <= latest_entry(g));
+        gc.suggestion = suggest(&hits(&gc, f64::INFINITY)).filter(|s| s.time_s <= latest);
         print_goal(g, &gc);
         out.goals.push(gc);
-        if gc_sam_new {
+        if looked.len() > had {
             // SAM takes long: keep what is found so far (a rerun reuses it)
             let mut part = out.clone();
             let rest: Vec<GoalCorner> =
@@ -454,6 +485,39 @@ pub fn run(run_dir: &str, opt: &Options) -> Result<File> {
     println!("Ecken vorgeschlagen: {n} von {} Toren -> {}", out.goals.len(), dir.join(CORNERS_JSON).display());
     hb_rundir::write_json(&dir.join(CORNERS_JSON), &out)?;
     Ok(out)
+}
+
+/// look asks SAM for the balls in a frame; the first call starts the helper.
+fn look(sam: &mut Option<hb_sam3::Session>, video: &str, frame: i64, time_s: f64) -> Result<Vec<Sighting>> {
+    let s = match sam {
+        Some(s) => s,
+        None => sam.insert(hb_sam3::Session::start(video, "ball", MIN_SCORE)?),
+    };
+    let sighting = |d: hb_sam3::Det| {
+        let (u, v) = d.center();
+        Sighting {
+            frame,
+            time_s,
+            u: round1(u),
+            v: round1(v),
+            size: round1((d.x2 - d.x1).max(d.y2 - d.y1)),
+            score: (d.score * 1000.0).round() / 1000.0,
+            source: "sam".into(),
+        }
+    };
+    Ok(s.frame(frame, time_s)?.into_iter().map(sighting).collect())
+}
+
+/// ranges_of joins neighbouring frames to ranges [first, last].
+fn ranges_of(frames: &BTreeSet<i64>) -> Vec<[i64; 2]> {
+    let mut out: Vec<[i64; 2]> = Vec::new();
+    for &f in frames {
+        match out.last_mut() {
+            Some(r) if r[1] + 1 == f => r[1] = f,
+            _ => out.push([f, f]),
+        }
+    }
+    out
 }
 
 fn round1(x: f64) -> f64 {

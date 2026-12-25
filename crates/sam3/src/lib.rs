@@ -3,9 +3,9 @@
 //! overrides its path (tests use a fake helper). No OpenCV. Port of internal/sam3.
 
 use std::collections::BTreeSet;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
-use std::process::{Command, ExitStatus, Stdio};
+use std::process::{Child, ChildStdin, ChildStdout, Command, ExitStatus, Stdio};
 
 use anyhow::{Result, anyhow};
 
@@ -48,6 +48,15 @@ pub fn helper() -> Result<PathBuf> {
 /// Weights is the directory of the SAM 3.1 weights (filled by `hb setup`).
 pub fn weights() -> PathBuf {
     hb_modeldir::dir().join("sam3.1")
+}
+
+/// The helper's path, once the weights are there as well.
+fn ready_helper() -> Result<PathBuf> {
+    let helper = helper()?;
+    if std::fs::metadata(weights().join("model.safetensors")).is_err() && env_nonempty("HB_SAM3").is_none() {
+        return Err(user_err!("SAM-3.1-Gewichte fehlen in {} (hb setup)", weights().display()));
+    }
+    Ok(helper)
 }
 
 /// Query describes one detection pass over a frame range.
@@ -97,10 +106,7 @@ fn signal_name(s: i32) -> String {
 /// Detect runs the helper and calls f for every detection as it arrives; the helper's
 /// progress goes to stderr.
 pub fn detect(q: &Query, mut f: impl FnMut(Det) -> Result<()>) -> Result<()> {
-    let helper = helper()?;
-    if std::fs::metadata(weights().join("model.safetensors")).is_err() && env_nonempty("HB_SAM3").is_none() {
-        return Err(user_err!("SAM-3.1-Gewichte fehlen in {} (hb setup)", weights().display()));
-    }
+    let helper = ready_helper()?;
     let mut args: Vec<String> = vec![
         "detect".into(),
         "--weights".into(),
@@ -163,6 +169,61 @@ pub fn detect(q: &Query, mut f: impl FnMut(Det) -> Result<()>) -> Result<()> {
     match serr {
         Some(e) => Err(e),
         None => Ok(()),
+    }
+}
+
+/// A running helper that looks at single frames on request: it loads the model once and jumps
+/// to each frame, so many short windows of a long video cost only the frames looked at.
+pub struct Session {
+    child: Child,
+    ask: Option<ChildStdin>,
+    answers: BufReader<ChildStdout>,
+}
+
+impl Session {
+    pub fn start(video: &str, text: &str, threshold: f64) -> Result<Session> {
+        let mut child = Command::new(ready_helper()?)
+            .arg("serve")
+            .arg("--weights")
+            .arg(weights())
+            .args(["--video", video, "--text", text, "--threshold", &format!("{threshold:.3}")])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::inherit())
+            .spawn()
+            .map_err(|e| anyhow!("hb-sam3 nicht startbar: {e}"))?;
+        let ask = child.stdin.take();
+        let answers = BufReader::new(child.stdout.take().expect("stdout piped"));
+        Ok(Session { child, ask, answers })
+    }
+
+    /// The detections in the frame shown from time_s on; `frame` is only its number in the result.
+    pub fn frame(&mut self, frame: i64, time_s: f64) -> Result<Vec<Det>> {
+        let sent = self.ask.as_mut().expect("open until drop").write_all(format!("{frame},{time_s:.4}\n").as_bytes());
+        let end = format!("end,{frame}");
+        let mut out = Vec::new();
+        let mut line = String::new();
+        loop {
+            line.clear();
+            if sent.is_err() || self.answers.read_line(&mut line)? == 0 {
+                // the helper gave up; its message is on stderr
+                self.ask = None;
+                return Err(anyhow!("hb-sam3: {}", exit_text(self.child.wait()?)));
+            }
+            let l = line.trim();
+            if l == end {
+                return Ok(out);
+            }
+            out.push(parse(l)?);
+        }
+    }
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        // between two frames there is nothing to lose
+        let _ = self.child.kill();
+        let _ = self.child.wait();
     }
 }
 
@@ -246,6 +307,25 @@ mod tests {
         let q = Query { video: "v".into(), to: -1, step: 1, text: "ball".into(), ..Default::default() };
         let e = detect(&q, |_| Ok(())).unwrap_err();
         assert_eq!(e.to_string(), "hb-sam3: exit status 1");
+    }
+
+    #[test]
+    fn session_asks_frame_by_frame() {
+        let _g = ENV.lock().unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let fake = dir.path().join("hb-sam3");
+        // one detection per frame, gives up at frame 9
+        write_exec(
+            &fake,
+            "#!/bin/sh\nwhile IFS=, read n t; do\n[ $n = 9 ] && exit 1\necho \"$n,$t,1,2,3,4,0.5\"\necho \"end,$n\"\ndone\n",
+        );
+        unsafe { std::env::set_var("HB_SAM3", &fake) };
+        let mut s = Session::start("v.mp4", "ball", 0.2).unwrap();
+        for f in [7, 5] {
+            let d = s.frame(f, f as f64 / 25.0).unwrap();
+            assert!(d.len() == 1 && d[0].frame == f && d[0].time_s == f as f64 / 25.0, "{d:?}");
+        }
+        assert_eq!(s.frame(9, 0.36).unwrap_err().to_string(), "hb-sam3: exit status 1");
     }
 
     #[test]

@@ -150,7 +150,9 @@ m2-payload: ## eingebettete Dateien packen (baut hb-sam3 bei Bedarf)
 	COPYFILE_DISABLE=1 tar -czf $(M2_PAYLOAD) -C .deps/m2-payload .
 
 m2: ## Apple Silicon: eine Datei mit eingebettetem hb-sam3 -> bin/hb-m2 (auch bin/hb für den Viewer)
-	@test -f $(M2_PAYLOAD) || $(MAKE) m2-payload
+	@# a helper older than its source would not know what hb asks of it
+	@[ -n "$$(find $(M2_PAYLOAD) -newer tools/sam3/Sources/hb-sam3/main.swift -newer tools/sam3/Package.resolved 2>/dev/null)" ] || \
+		{ $(MAKE) m2-sam3 && $(MAKE) m2-payload; }
 	HB_PAYLOAD=$(M2_PAYLOAD) MACOSX_DEPLOYMENT_TARGET=14.0 $(CARGO) build --release $(CARGO_FLAGS) -p hb --features payload
 	@mkdir -p bin && cp target/release/hb bin/hb-m2 && codesign -f -s - bin/hb-m2
 	@# the viewer runs bin/hb next to it: the full version
